@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Population Growth 2050 - Interactive Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="title-icon">🌍</span>
+                    Global Population Growth 2050
+                </h1>
+                <p class="subtitle">Countries Powering Global Population Growth</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="global-pop-2024">8.1B</div>
+                    <div class="stat-label">2024 Population</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="global-pop-2050">9.8B</div>
+                    <div class="stat-label">2050 Projection</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="growth-percentage">+21%</div>
+                    <div class="stat-label">Growth Rate</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Top Countries Section -->
+            <section class="chart-section">
+                <div class="section-header">
+                    <h2>Top 15 Countries Driving Population Growth</h2>
+                    <p class="section-description">Projected population increase from 2024 to 2050</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="topCountriesChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Two Column Layout -->
+            <div class="two-column">
+                <!-- Population Projection Timeline -->
+                <section class="chart-section">
+                    <div class="section-header">
+                        <h2>Population Projection Timeline</h2>
+                        <p class="section-description">Growth trajectory to 2050</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Growth Rate Comparison -->
+                <section class="chart-section">
+                    <div class="section-header">
+                        <h2>Annual Growth Rate (%)</h2>
+                        <p class="section-description">Average annual population growth</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="growthRateChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Regional Breakdown -->
+            <section class="chart-section">
+                <div class="section-header">
+                    <h2>Regional Contribution to Global Growth</h2>
+                    <p class="section-description">Population increase by region (2024-2050)</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="regionalChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Country Details Table -->
+            <section class="table-section">
+                <div class="section-header">
+                    <h2>Detailed Country Statistics</h2>
+                    <p class="section-description">Comprehensive data for top growth countries</p>
+                </div>
+                <div class="table-container">
+                    <table id="countryTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Country</th>
+                                <th>2024 Population</th>
+                                <th>2050 Projection</th>
+                                <th>Increase</th>
+                                <th>Growth %</th>
+                                <th>Annual Growth Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <p>Data based on UN World Population Prospects | Last updated: 2024</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
